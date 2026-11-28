@@ -731,7 +731,7 @@ let allProducts=[];let tempTallas=[],tempColores=[],tempAccesorios=[],tempAcceso
                     precio_mayorista: parseFloat(document.getElementById('prod-precio-mayorista').value) || 0,
                     cant_min_mayorista: parseInt(document.getElementById('prod-cant-min-mayorista').value) || 6,
                     porcentaje_anticipo: Number(document.getElementById('prod-porcentaje-anticipo').value),
-                    dias_preparacion: parseInt(document.getElementById('prod-dias-preparacion').value) || 3,
+                    dias_preparacion: document.getElementById('prod-dias-preparacion').value.trim() === '0' ? 0 : (parseInt(document.getElementById('prod-dias-preparacion').value) || 3),
                     oculto: editId ? undefined : false,
                     personalizable: document.getElementById('chk-personalizable').checked,
                     al_por_mayor: document.getElementById('chk-al-por-mayor').checked,
