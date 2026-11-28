@@ -117,7 +117,7 @@ $('bf-offer-form').onsubmit=async e=>{
  const photo=bucket.getPublicUrl(path).data.publicUrl;
  if(!photo)throw Error('No se obtuvo la URL de la foto.');
  // Same product schema and normal wizard defaults. No invented variants.
- const payload={nombre:name,descripcion:'',mundo:'General',mundos:['General'],categoria:'General',categorias:['General'],subcategoria:null,subcategorias:[],temporada:'Black Friday',temporadas:['Black Friday'],precio_detal:price,precio_mayorista:0,cant_min_mayorista:6,porcentaje_anticipo:20,dias_preparacion:3,oculto:false,personalizable:false,al_por_mayor:false,venta:true,alquiler:false,credito:false,pago_contraentrega:false,produccion_express:false,black_friday_pct:pct,precio_alquiler:0,valor_deposito:0,tallas:[],colores:[],accesorios:[],fotos:[photo],fotos_originales:[photo]};
+ const payload={nombre:name,descripcion:'',mundo:'General',mundos:['General'],categoria:'General',categorias:['General'],subcategoria:null,subcategorias:[],temporada:'Black Friday',temporadas:['Black Friday'],precio_detal:price,precio_mayorista:0,cant_min_mayorista:6,porcentaje_anticipo:20,dias_preparacion:0,oculto:false,personalizable:false,al_por_mayor:false,venta:true,alquiler:false,credito:false,pago_contraentrega:true,produccion_express:false,black_friday_pct:pct,precio_alquiler:0,valor_deposito:0,tallas:[],colores:[],accesorios:[],fotos:[photo],fotos_originales:[photo]};
  const {data,error}=await supabaseClient.from('productos').insert([payload]).select('id').single();
  if(error||!data)throw error||Error('Publicación no confirmada.');
  quickForm.reset();bfClearPreview();bfPreview();bfStatus('Producto Black Friday publicado correctamente.');bfPage=0;await bfLoad();void loadClassificationOptions().catch(console.warn);
